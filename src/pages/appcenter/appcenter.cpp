@@ -1184,7 +1184,7 @@ public:
         setSpacing(metrics::xs);
         m_search = addChild<SearchField>(tr("Search packages"));
         m_search->setLayoutHints({.fillWidth = true, .minimumWidth = 420});
-        auto schedule = [this] { m_debounce->start(std::chrono::milliseconds(400)); };
+        auto schedule = [this] { m_debounce->start(std::chrono::milliseconds(500)); };
         m_search->onTextEdited = schedule;
         m_search->onTextChanged = schedule;
         m_debounce = std::make_unique<base::Timer>(&Application::instance()->loop());
@@ -1328,7 +1328,7 @@ private:
         if (m_installedOnly) {
             m_runner->run("/usr/local/lib/cutefish-extras/run-install.sh", {"list-installed"});
         } else if (m_aur) {
-            m_runner->run("/usr/bin/env", {"LC_ALL=C", "/usr/bin/yay", "-Ss", text});
+            m_runner->run("/usr/local/lib/cutefish-extras/run-install.sh", {"search-aur", text});
         } else {
             m_runner->run("/usr/bin/sudo", {"-n", "/usr/local/lib/cutefish-extras/pacman-wrapper.sh", "search", text});
         }
