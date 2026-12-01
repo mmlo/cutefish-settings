@@ -913,7 +913,7 @@ private:
     {
         if (m_locked) {
             m_summary->setText(m_app.summary.get());
-            m_button->setText(tr("Install"));
+            m_button->setText(tr("Locked"));
             m_button->setEnabled(false);
             return;
         }
@@ -1124,8 +1124,8 @@ private:
             program = "/usr/bin/sudo";
             args = {"-n", "/usr/local/lib/cutefish-extras/pacman-wrapper.sh", "remove", m_package.name};
         } else if (m_aur) {
-            program = "/usr/bin/yay";
-            args = {"-S", "--needed", "--noconfirm", "--sudoflags", "-n", m_package.name};
+            program = "/usr/local/lib/cutefish-extras/run-install.sh";
+            args = {"install-pkg", "aur", m_package.name};
         } else {
             program = "/usr/bin/sudo";
             args = {"-n", "/usr/local/lib/cutefish-extras/pacman-wrapper.sh", "install", m_package.name};
@@ -1234,9 +1234,10 @@ private:
         };
         if (m_installedOnly) {
             m_runner->run("/usr/bin/pacman", {"-Q"});
+        } else if (m_aur) {
+            m_runner->run("/usr/bin/env", {"LC_ALL=C", "/usr/bin/yay", "-Ss", text});
         } else {
-            const std::string program = m_aur ? "/usr/bin/yay" : "/usr/bin/pacman";
-            m_runner->run(program, {"-Ss", text});
+            m_runner->run("/usr/bin/sudo", {"-n", "/usr/local/lib/cutefish-extras/pacman-wrapper.sh", "search", text});
         }
     }
 

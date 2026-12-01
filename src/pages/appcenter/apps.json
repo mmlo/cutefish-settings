@@ -110,7 +110,7 @@
             "pt": "Navegador baseado em Chromium com ferramentas integradas."
           },
           "icon": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/vivaldi.png",
-          "source": "aur",
+          "source": "pacman",
           "package": "vivaldi"
         }
       ]

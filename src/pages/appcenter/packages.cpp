@@ -70,8 +70,9 @@ std::vector<Package> parseSearch(const std::string& output, bool aur)
         Package package;
         package.name = rest.substr(0, space);
         package.version = rest.substr(space + 1);
-        // yay marks the installed state with [installed].
-        package.installed = package.version.find("[installed]") != std::string::npos;
+        // yay / pacman mark the installed state with [installed] (or localized [instalado]).
+        package.installed = package.version.find("[installed]") != std::string::npos
+                         || package.version.find("[instalado]") != std::string::npos;
         const size_t bracket = package.version.find(" [");
         if (bracket != std::string::npos)
             package.version = trim(package.version.substr(0, bracket));

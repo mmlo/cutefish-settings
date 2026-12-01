@@ -3017,3 +3017,7 @@ msgstr "Tem certeza de que deseja desinstalar"
 #: src/pages/appcenter/appcenter.cpp
 msgid "Install the required runtime above before installing apps in this category."
 msgstr "Instale o componente necessário acima antes de instalar apps desta categoria."
+
+#: src/pages/appcenter/appcenter.cpp
+msgid "Locked"
+msgstr "Bloqueado"
