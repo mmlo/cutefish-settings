@@ -53,7 +53,13 @@ private:
         std::function<void(bool)> setInstalled;
         std::function<void(const std::string&)> setUpdate;
     };
+    struct GatedCategory {
+        std::string requiresKey;
+        cutefish::ui::View* notice = nullptr;
+        std::vector<std::function<void(bool)>> setLockedCallbacks;
+    };
     std::vector<CuratedEntry> m_curatedEntries;
+    std::vector<GatedCategory> m_gatedCategories;
     std::unordered_map<std::string, std::string> m_pendingUpdates;
     std::unique_ptr<InstalledChecker> m_checker;
     std::unique_ptr<CatalogSyncer> m_catalogSyncer;

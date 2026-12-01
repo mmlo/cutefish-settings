@@ -3013,3 +3013,7 @@ msgstr "Confirmar desinstalação"
 #: src/pages/appcenter/appcenter.cpp
 msgid "Are you sure you want to uninstall"
 msgstr "Tem certeza de que deseja desinstalar"
+
+#: src/pages/appcenter/appcenter.cpp
+msgid "Install the required runtime above before installing apps in this category."
+msgstr "Instale o componente necessário acima antes de instalar apps desta categoria."

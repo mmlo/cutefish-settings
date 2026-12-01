@@ -1,5 +1,5 @@
 {
-  "version": 3,
+  "version": 4,
   "categories": [
     {
       "id": "browser",
@@ -445,6 +445,307 @@
           "icon": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/steam.png",
           "source": "pacman",
           "package": "steam"
+        }
+      ]
+    },
+    {
+      "id": "compatibility",
+      "name": {
+        "en": "Compatibility (Android & Windows)",
+        "pt": "Compatibilidade (Android & Windows)"
+      },
+      "apps": [
+        {
+          "key": "compat-waydroid",
+          "name": "Waydroid (Android)",
+          "summary": {
+            "en": "Run Android apps natively on Wayland with menu integration",
+            "pt": "Rode apps Android nativamente no Wayland com ícones no menu"
+          },
+          "description": {
+            "en": "Full LineageOS Android container integrated with Cutefish Wayland.",
+            "pt": "Contêiner Android (LineageOS) integrado nativamente ao Wayland do Cutefish."
+          },
+          "icon": "https://cdn.jsdelivr.net/gh/selfhst/icons/png/waydroid.png",
+          "source": "pacman",
+          "package": "waydroid"
+        },
+        {
+          "key": "compat-wine",
+          "name": "Wine & Winetricks (Windows)",
+          "summary": {
+            "en": "Lightweight native layer to run Windows .exe/.msi apps",
+            "pt": "Camada nativa leve para rodar aplicativos Windows (.exe/.msi)"
+          },
+          "description": {
+            "en": "Wine 11 with WoW64 and Winetricks for running Windows software directly on Linux.",
+            "pt": "Wine 11 com WoW64 e Winetricks para rodar programas Windows direto no Linux."
+          },
+          "icon": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/windows-11.png",
+          "source": "pacman",
+          "package": "wine"
+        },
+        {
+          "key": "compat-bottles",
+          "name": "Bottles (Windows Manager)",
+          "summary": {
+            "en": "Graphical manager for isolated Windows environments & installers",
+            "pt": "Gerenciador visual para rodar instaladores e jogos Windows isolados"
+          },
+          "description": {
+            "en": "Manage Wine/Proton environments and add Windows apps to your desktop menu.",
+            "pt": "Gerencie ambientes Wine/Proton e adicione apps Windows ao menu do sistema."
+          },
+          "icon": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/windows-11.png",
+          "source": "aur",
+          "package": "bottles"
+        },
+        {
+          "key": "compat-winboat",
+          "name": "WinBoat (Windows VM)",
+          "summary": {
+            "en": "Seamless Windows 11 apps (Office/Adobe) via Docker + KVM",
+            "pt": "Apps Windows 11 integrados (Office/Adobe) via Docker + KVM"
+          },
+          "description": {
+            "en": "Runs full Windows apps seamlessly using Docker, KVM and FreeRDP RemoteApp.",
+            "pt": "Executa apps Windows completos em janelas integradas via Docker, KVM e FreeRDP."
+          },
+          "icon": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/windows-11.png",
+          "source": "aur",
+          "package": "winboat-bin"
+        }
+      ]
+    },
+    {
+      "id": "android",
+      "name": {
+        "en": "Android Apps (Waydroid)",
+        "pt": "Apps Android (Waydroid)"
+      },
+      "requires": "compat-waydroid",
+      "requiresMessage": {
+        "en": "Install Waydroid above (and start it) before installing Android apps. Installed apps appear automatically in the system menu.",
+        "pt": "Instale o Waydroid acima (e inicie-o) antes de instalar apps Android. Os apps instalados aparecem automaticamente no menu do sistema."
+      },
+      "apps": [
+        {
+          "key": "android-aurora-store",
+          "name": "Aurora Store",
+          "summary": {
+            "en": "Install any Google Play Store app without Google services",
+            "pt": "Instale qualquer app da Google Play Store sem conta Google"
+          },
+          "description": {
+            "en": "Open-source Play Store client to install Instagram, banking apps, games, and more.",
+            "pt": "Cliente open-source da Play Store para instalar Instagram, bancos, jogos e mais."
+          },
+          "icon": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/google-play.png",
+          "source": "android",
+          "package": "com.aurora.store",
+          "meta": "fdroid:com.aurora.store"
+        },
+        {
+          "key": "android-fdroid",
+          "name": "F-Droid",
+          "summary": {
+            "en": "Open-source Android app store",
+            "pt": "Loja de aplicativos Android de código aberto"
+          },
+          "description": {
+            "en": "Official F-Droid catalog client for free and open-source Android apps.",
+            "pt": "Cliente oficial da loja F-Droid para aplicativos Android livres."
+          },
+          "icon": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/f-droid.png",
+          "source": "android",
+          "package": "org.fdroid.fdroid",
+          "meta": "fdroid:org.fdroid.fdroid"
+        },
+        {
+          "key": "android-whatsapp",
+          "name": "WhatsApp (Android)",
+          "summary": {
+            "en": "Official WhatsApp Android app with voice/video calls",
+            "pt": "App oficial do WhatsApp Android com chamadas de voz e vídeo"
+          },
+          "description": {
+            "en": "Official direct APK published by WhatsApp.",
+            "pt": "APK oficial publicado diretamente pelo WhatsApp."
+          },
+          "icon": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/whatsapp.png",
+          "source": "android",
+          "package": "com.whatsapp",
+          "meta": "direct:https://www.whatsapp.com/android/current/WhatsApp.apk"
+        },
+        {
+          "key": "android-telegram",
+          "name": "Telegram (Android)",
+          "summary": {
+            "en": "Official Telegram Android app",
+            "pt": "Aplicativo oficial do Telegram para Android"
+          },
+          "description": {
+            "en": "Official direct APK published by Telegram.",
+            "pt": "APK oficial publicado diretamente pelo Telegram."
+          },
+          "icon": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/telegram.png",
+          "source": "android",
+          "package": "org.telegram.messenger.web",
+          "meta": "direct:https://telegram.org/dl/android/apk"
+        },
+        {
+          "key": "android-newpipe",
+          "name": "NewPipe (YouTube)",
+          "summary": {
+            "en": "Lightweight, ad-free YouTube client",
+            "pt": "Cliente leve para YouTube sem anúncios"
+          },
+          "description": {
+            "en": "Official GitHub release from TeamNewPipe.",
+            "pt": "Release oficial do TeamNewPipe no GitHub."
+          },
+          "icon": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/youtube.png",
+          "source": "android",
+          "package": "org.schabi.newpipe",
+          "meta": "github:TeamNewPipe/NewPipe|^NewPipe_v[0-9.]+\\.apk$"
+        },
+        {
+          "key": "android-bitwarden",
+          "name": "Bitwarden (Android)",
+          "summary": {
+            "en": "Open-source password manager",
+            "pt": "Gerenciador de senhas de código aberto"
+          },
+          "description": {
+            "en": "Official Android release from Bitwarden.",
+            "pt": "Release oficial Android da Bitwarden."
+          },
+          "icon": "https://cdn.jsdelivr.net/gh/selfhst/icons/png/bitwarden.png",
+          "source": "android",
+          "package": "com.x8bit.bitwarden",
+          "meta": "github:bitwarden/android|com\\.x8bit\\.bitwarden-fdroid\\.apk$"
+        },
+        {
+          "key": "android-localsend",
+          "name": "LocalSend (Android)",
+          "summary": {
+            "en": "Fast local file sharing (AirDrop alternative)",
+            "pt": "Compartilhamento rápido de arquivos na rede local"
+          },
+          "description": {
+            "en": "Share files over LAN with phones and PCs.",
+            "pt": "Envie arquivos pela rede local entre celular e PC."
+          },
+          "icon": "https://cdn.jsdelivr.net/gh/selfhst/icons/png/localsend.png",
+          "source": "android",
+          "package": "org.localsend.localsend_app",
+          "meta": "fdroid:org.localsend.localsend_app"
+        },
+        {
+          "key": "android-termux",
+          "name": "Termux",
+          "summary": {
+            "en": "Linux terminal environment inside Android",
+            "pt": "Terminal Linux completo dentro do Android"
+          },
+          "description": {
+            "en": "Official F-Droid build of Termux.",
+            "pt": "Versão oficial do Termux no F-Droid."
+          },
+          "icon": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/terminal.png",
+          "source": "android",
+          "package": "com.termux",
+          "meta": "fdroid:com.termux"
+        },
+        {
+          "key": "android-organicmaps",
+          "name": "Organic Maps",
+          "summary": {
+            "en": "Fast offline maps & GPS navigation",
+            "pt": "Mapas offline rápidos e navegação GPS"
+          },
+          "description": {
+            "en": "Privacy-focused OpenStreetMap offline navigation.",
+            "pt": "Navegação offline baseada em OpenStreetMap com privacidade."
+          },
+          "icon": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/google-maps.png",
+          "source": "android",
+          "package": "app.organicmaps",
+          "meta": "fdroid:app.organicmaps"
+        }
+      ]
+    },
+    {
+      "id": "windows",
+      "name": {
+        "en": "Windows Apps (Wine)",
+        "pt": "Apps Windows (Wine)"
+      },
+      "requires": "compat-wine",
+      "requiresMessage": {
+        "en": "Install Wine & Winetricks above before installing Windows apps. For Microsoft Office or Adobe, use WinBoat (Windows VM).",
+        "pt": "Instale o Wine & Winetricks acima antes de instalar apps Windows. Para Microsoft Office ou Adobe, use o WinBoat (VM Windows)."
+      },
+      "apps": [
+        {
+          "key": "win-notepadpp",
+          "name": "Notepad++",
+          "summary": {
+            "en": "Classic Windows code & text editor",
+            "pt": "Clássico editor de texto e código do Windows"
+          },
+          "description": {
+            "en": "Installed silently into Wine with a native system menu shortcut.",
+            "pt": "Instalado silenciosamente via Wine com atalho no menu do sistema."
+          },
+          "icon": "https://cdn.jsdelivr.net/gh/selfhst/icons/png/notepad-plus-plus.png",
+          "source": "windows",
+          "package": "notepadpp"
+        },
+        {
+          "key": "win-7zip",
+          "name": "7-Zip",
+          "summary": {
+            "en": "High-compression Windows file archiver",
+            "pt": "Compactador de arquivos de alta taxa do Windows"
+          },
+          "description": {
+            "en": "Official 7-Zip File Manager running via Wine.",
+            "pt": "7-Zip File Manager oficial rodando via Wine."
+          },
+          "icon": "https://cdn.jsdelivr.net/gh/selfhst/icons/png/7-zip.png",
+          "source": "windows",
+          "package": "7zip"
+        },
+        {
+          "key": "win-heidisql",
+          "name": "HeidiSQL",
+          "summary": {
+            "en": "Popular Windows SQL client (MySQL, Postgres, SQLite)",
+            "pt": "Cliente SQL popular do Windows (MySQL, Postgres, SQLite)"
+          },
+          "description": {
+            "en": "Official HeidiSQL desktop client running via Wine.",
+            "pt": "Cliente desktop oficial do HeidiSQL rodando via Wine."
+          },
+          "icon": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/mysql.png",
+          "source": "windows",
+          "package": "heidisql"
+        },
+        {
+          "key": "win-windirstat",
+          "name": "WinDirStat",
+          "summary": {
+            "en": "Visual disk usage treemap analyzer",
+            "pt": "Analisador visual de uso de disco em treemap"
+          },
+          "description": {
+            "en": "Official WinDirStat Windows utility running via Wine.",
+            "pt": "Utilitário oficial WinDirStat rodando via Wine."
+          },
+          "icon": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/windows-11.png",
+          "source": "windows",
+          "package": "windirstat"
         }
       ]
     }

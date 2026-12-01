@@ -147,12 +147,14 @@ std::string Localized::get() const
 }
 
 struct App {
-    std::string key, name, icon, source, package;
+    std::string key, name, icon, source, package, meta;
     Localized summary, description;
 };
 struct Category {
     std::string id;
     Localized name;
+    std::string requiresKey;
+    Localized requiresMessage;
     std::vector<App> apps;
 };
 
@@ -161,42 +163,37 @@ std::vector<Category> parseCategories(const std::string& text)
     std::vector<Category> result;
     if (text.empty()) return result;
 
-    auto stringField = [&text](size_t& pos, const std::string& field) -> std::string {
+    auto readStr = [](const std::string& scope, const std::string& field) -> std::string {
         const std::string needle = "\"" + field + "\"";
-        size_t f = text.find(needle, pos);
+        size_t f = scope.find(needle);
         if (f == std::string::npos) return {};
-        size_t colon = text.find(':', f + needle.size());
-        size_t q1 = text.find('"', colon + 1);
-        size_t q2 = text.find('"', q1 + 1);
-        if (colon == std::string::npos || q1 == std::string::npos || q2 == std::string::npos)
-            return {};
-        pos = q2 + 1;
-        return text.substr(q1 + 1, q2 - q1 - 1);
+        size_t colon = scope.find(':', f + needle.size());
+        if (colon == std::string::npos) return {};
+        size_t q1 = scope.find('"', colon + 1);
+        if (q1 == std::string::npos) return {};
+        std::string out;
+        for (size_t i = q1 + 1; i < scope.size(); ++i) {
+            if (scope[i] == '\\' && i + 1 < scope.size()) {
+                out += scope[++i];
+            } else if (scope[i] == '"') {
+                return out;
+            } else {
+                out += scope[i];
+            }
+        }
+        return {};
     };
-    auto localizedField = [&text](size_t& pos, const std::string& field) -> Localized {
+    auto readLoc = [&readStr](const std::string& scope, const std::string& field) -> Localized {
         const std::string needle = "\"" + field + "\"";
-        size_t f = text.find(needle, pos);
+        size_t f = scope.find(needle);
         Localized value;
         if (f == std::string::npos) return value;
-        size_t br = text.find('{', f);
-        size_t brace = text.find('}', br);
+        size_t br = scope.find('{', f);
+        size_t brace = scope.find('}', br);
         if (br == std::string::npos || brace == std::string::npos) return value;
-        std::string object = text.substr(br, brace - br);
-        size_t p = 0;
-        auto read = [&object](size_t& q, const std::string& key) -> std::string {
-            const std::string n = "\"" + key + "\"";
-            size_t k = object.find(n, q);
-            if (k == std::string::npos) return {};
-            size_t colon = object.find(':', k + n.size());
-            size_t q1 = object.find('"', colon + 1);
-            size_t q2 = object.find('"', q1 + 1);
-            if (q1 == std::string::npos || q2 == std::string::npos) return {};
-            q = q2 + 1;
-            return object.substr(q1 + 1, q2 - q1 - 1);
-        };
-        value.en = read(p, "en");
-        value.pt = read(p, "pt");
-        pos = brace + 1;
+        const std::string inner = scope.substr(br, brace - br + 1);
+        value.en = readStr(inner, "en");
+        value.pt = readStr(inner, "pt");
         return value;
     };
 
@@ -212,9 +209,11 @@ std::vector<Category> parseCategories(const std::string& text)
         Category category;
         size_t metadata = text.rfind("\"id\"", c);
         if (metadata == std::string::npos) break;
-        size_t p = metadata;
-        category.id = stringField(p, "id");
-        category.name = localizedField(p, "name");
+        const std::string header = text.substr(metadata, c - metadata);
+        category.id = readStr(header, "id");
+        category.name = readLoc(header, "name");
+        category.requiresKey = readStr(header, "requires");
+        category.requiresMessage = readLoc(header, "requiresMessage");
 
         size_t appPos = bracket;
         while (true) {
@@ -227,53 +226,16 @@ std::vector<Category> parseCategories(const std::string& text)
                 else if (text[i] == '}' && --depth == 0) { finish = i; break; }
             }
             if (finish == std::string::npos) break;
-            std::string object = text.substr(start, finish - start);
-            size_t q = 0;
-            auto local = [&object](size_t& p, const std::string& field) -> std::string {
-                const std::string needle = "\"" + field + "\"";
-                size_t f = object.find(needle, p);
-                if (f == std::string::npos) return {};
-                size_t colon = object.find(':', f + needle.size());
-                size_t q1 = object.find('"', colon + 1);
-                size_t q2 = object.find('"', q1 + 1);
-                if (q1 == std::string::npos || q2 == std::string::npos) return {};
-                p = q2 + 1;
-                return object.substr(q1 + 1, q2 - q1 - 1);
-            };
-            auto localLocalized = [&object](size_t& p, const std::string& field) -> Localized {
-                const std::string needle = "\"" + field + "\"";
-                size_t f = object.find(needle, p);
-                Localized value;
-                if (f == std::string::npos) return value;
-                size_t br = object.find('{', f);
-                size_t brace = object.find('}', br);
-                if (br == std::string::npos || brace == std::string::npos) return value;
-                std::string inner = object.substr(br, brace - br);
-                size_t r = 0;
-                auto read = [&inner](size_t& q, const std::string& key) -> std::string {
-                    const std::string n = "\"" + key + "\"";
-                    size_t k = inner.find(n, q);
-                    if (k == std::string::npos) return {};
-                    size_t colon = inner.find(':', k + n.size());
-                    size_t q1 = inner.find('"', colon + 1);
-                    size_t q2 = inner.find('"', q1 + 1);
-                    if (q1 == std::string::npos || q2 == std::string::npos) return {};
-                    q = q2 + 1;
-                    return inner.substr(q1 + 1, q2 - q1 - 1);
-                };
-                value.en = read(r, "en");
-                value.pt = read(r, "pt");
-                p = brace + 1;
-                return value;
-            };
+            const std::string object = text.substr(start, finish - start + 1);
             App app;
-            app.key = local(q, "key");
-            app.name = local(q, "name");
-            app.summary = localLocalized(q, "summary");
-            app.description = localLocalized(q, "description");
-            app.icon = local(q, "icon");
-            app.source = local(q, "source");
-            app.package = local(q, "package");
+            app.key = readStr(object, "key");
+            app.name = readStr(object, "name");
+            app.summary = readLoc(object, "summary");
+            app.description = readLoc(object, "description");
+            app.icon = readStr(object, "icon");
+            app.source = readStr(object, "source");
+            app.package = readStr(object, "package");
+            app.meta = readStr(object, "meta");
             if (!app.key.empty()) category.apps.push_back(std::move(app));
             appPos = finish + 1;
         }
@@ -488,6 +450,10 @@ static const AppDetect kAppDetect[] = {
     {"ai-agy",            DetectKind::FilePath, ".local/bin/agy",            nullptr},
     {"ai-antigravity",    DetectKind::FilePath, "/usr/bin/antigravity",      nullptr},
     {"ai-antigravity-ide",DetectKind::FilePath, "/usr/bin/antigravity-ide",  nullptr},
+    {"compat-waydroid",   DetectKind::FilePath, "/var/lib/waydroid/waydroid.cfg", nullptr},
+    {"compat-wine",       DetectKind::Pacman,   "wine",                      nullptr},
+    {"compat-bottles",    DetectKind::Pacman,   "bottles",                   nullptr},
+    {"compat-winboat",    DetectKind::Pacman,   "winboat-bin",               nullptr},
 };
 
 static const AppDetect* findDetect(const std::string& key)
@@ -518,6 +484,18 @@ static bool isSafePackageToken(const std::string& value)
 // Supports both built-in kAppDetect entries and declarative remote catalog entries.
 static std::string checkCommand(const std::string& key, const std::string& source = {}, const std::string& package = {})
 {
+    if (key == "compat-waydroid")
+        return "/usr/local/lib/cutefish-extras/waydroid-helper.sh status >/dev/null";
+    if (source == "android") {
+        const std::string pkg = package.empty() ? key : package;
+        if (!isSafePackageToken(pkg)) return "false";
+        return "/usr/local/lib/cutefish-extras/waydroid-helper.sh is-installed " + pkg + " >/dev/null";
+    }
+    if (source == "windows") {
+        const std::string pkg = package.empty() ? key : package;
+        if (!isSafePackageToken(pkg)) return "false";
+        return "/usr/local/lib/cutefish-extras/wine-helper.sh is-installed " + pkg + " >/dev/null";
+    }
     const auto* d = findDetect(key);
     if (!d) {
         const std::string pkg = package.empty() ? key : package;
@@ -538,9 +516,9 @@ static std::string checkCommand(const std::string& key, const std::string& sourc
         auto resolve = [&](const char* p) -> std::string {
             return (p[0] == '/') ? p : (h + "/" + p);
         };
-        std::string cmd = "test -x " + resolve(d->target);
+        std::string cmd = "test -e " + resolve(d->target);
         if (d->altPath)
-            cmd += " -o -x " + resolve(d->altPath);
+            cmd += " -o -e " + resolve(d->altPath);
         return cmd;
     }
     }
@@ -550,6 +528,18 @@ static std::string checkCommand(const std::string& key, const std::string& sourc
 // Synchronous single-key check (used after install/uninstall for one app)
 static bool installedNow(const std::string& key, const std::string& source = {}, const std::string& package = {})
 {
+    if (key == "compat-waydroid")
+        return std::system("/usr/local/lib/cutefish-extras/waydroid-helper.sh status >/dev/null 2>&1") == 0;
+    if (source == "android") {
+        const std::string pkg = package.empty() ? key : package;
+        return isSafePackageToken(pkg) &&
+               std::system(("/usr/local/lib/cutefish-extras/waydroid-helper.sh is-installed " + pkg + " >/dev/null 2>&1").c_str()) == 0;
+    }
+    if (source == "windows") {
+        const std::string pkg = package.empty() ? key : package;
+        return isSafePackageToken(pkg) &&
+               std::system(("/usr/local/lib/cutefish-extras/wine-helper.sh is-installed " + pkg + " >/dev/null 2>&1").c_str()) == 0;
+    }
     const auto* d = findDetect(key);
     if (!d) {
         const std::string pkg = package.empty() ? key : package;
@@ -861,17 +851,21 @@ class CuratedRow : public ListRow
 {
 public:
     void syncInstalled(bool installed) { m_installed = installed; refresh(); }
+    void setLocked(bool locked) { m_locked = locked; refresh(); }
     void setUpdateInfo(const std::string& versionTransition)
     {
         m_updateInfo = versionTransition;
         refresh();
     }
 
-    CuratedRow(SettingsWindow& window, const App& app, bool installed, std::function<void()> onUpdated = {})
+    CuratedRow(SettingsWindow& window, const App& app, bool installed,
+               std::function<void()> onUpdated = {},
+               std::function<void()> onStateChanged = {})
         : m_window(window)
         , m_app(app)
         , m_installed(installed)
         , m_onUpdated(std::move(onUpdated))
+        , m_onStateChanged(std::move(onStateChanged))
     {
         setInteractive(false);
         setMinimumRowHeight(metrics::twoLineRowHeight);
@@ -901,10 +895,14 @@ public:
     const std::string& key() const { return m_app.key; }
 
 private:
-    std::string iconPath(const std::string& url) const
+    std::string iconBasename(const std::string& url) const
     {
         const size_t slash = url.find_last_of('/');
-        const std::string name = (slash != std::string::npos) ? url.substr(slash + 1) : url;
+        return (slash != std::string::npos) ? url.substr(slash + 1) : url;
+    }
+    std::string iconPath(const std::string& url) const
+    {
+        const std::string name = iconBasename(url);
         if (name.empty()) return {};
         const std::string cached = cachedIconDir() + "/" + name;
         if (std::filesystem::exists(cached)) return cached;
@@ -913,6 +911,14 @@ private:
     }
     void refresh()
     {
+        if (m_locked) {
+            m_summary->setText(m_app.summary.get());
+            m_button->setText(tr("Install"));
+            m_button->setEnabled(false);
+            return;
+        }
+        if (!m_dialogOpen)
+            m_button->setEnabled(true);
         if (m_installed && !m_updateInfo.empty()) {
             m_summary->setText(std::string("⬆ ") + tr("Update available") + ": " + m_updateInfo);
             m_button->setText(tr("Update"));
@@ -923,7 +929,7 @@ private:
     }
     void run()
     {
-        if (m_dialogOpen) return;
+        if (m_dialogOpen || m_locked) return;
 
         // If an update is available, run the update directly (no uninstall confirmation)
         if (m_installed && !m_updateInfo.empty()) {
@@ -957,17 +963,23 @@ private:
             if (ok) m_updateInfo.clear();
             refresh();
             if (ok && m_onUpdated) m_onUpdated();
+            if (m_onStateChanged) m_onStateChanged();
         };
         m_dialog->onClosed = [this] {
             m_dialogOpen = false;
             m_installed = installedNow(m_app.key, m_app.source, m_app.package);
             refresh();
+            if (m_onStateChanged) m_onStateChanged();
         };
         std::vector<std::string> args;
         if (m_app.source == "aur" && !m_app.package.empty()) {
             args = {"update-aur", m_app.package};
         } else if (m_app.source == "npm" && !m_app.package.empty()) {
             args = {"update-npm", m_app.package};
+        } else if (m_app.source == "android" && !m_app.package.empty()) {
+            args = {"update-android", m_app.package};
+        } else if (m_app.source == "windows" && !m_app.package.empty()) {
+            args = {"update-windows", m_app.package};
         } else {
             // Official Arch packages always upgrade via full pacman -Syu to avoid partial upgrades
             args = {"system-update"};
@@ -985,30 +997,41 @@ private:
             m_dialogOpen = false;
             m_installed = installedNow(m_app.key, m_app.source, m_app.package);
             refresh();
+            if (m_onStateChanged) m_onStateChanged();
         };
         std::vector<std::string> args;
-        // Built-in script keys go through the curated handler; declarative remote apps
-        // (pacman / aur / npm) use install-pkg / remove-pkg automatically.
-        if (findDetect(m_app.key) || m_app.source == "script" || m_app.package.empty()) {
+        if (m_app.source == "android" && !m_app.package.empty()) {
+            if (m_installed) {
+                args = {"remove-pkg", "android", m_app.package};
+            } else {
+                args = {"install-pkg", "android", m_app.package, m_app.meta, m_app.name, iconBasename(m_app.icon)};
+            }
+        } else if (m_app.source == "windows" && !m_app.package.empty()) {
+            args = {m_installed ? "remove-pkg" : "install-pkg", "windows", m_app.package};
+        } else if (findDetect(m_app.key) || m_app.source == "script" || m_app.package.empty()) {
             args = {m_installed ? m_app.key + "-remove" : m_app.key};
         } else {
             args = {m_installed ? "remove-pkg" : "install-pkg", m_app.source, m_app.package};
         }
         m_dialog->run("/usr/local/lib/cutefish-extras/run-install.sh", args, m_button,
-                      [this](bool) {
+                      [this](bool ok) {
                           m_installed = installedNow(m_app.key, m_app.source, m_app.package);
                           refresh();
+                          if (m_onStateChanged) m_onStateChanged();
+                          if (ok && m_onUpdated) m_onUpdated();
                       });
     }
 
     SettingsWindow& m_window;
     App m_app;
     bool m_installed;
+    bool m_locked = false;
     std::string m_updateInfo;
     Label* m_summary = nullptr;
     Button* m_button = nullptr;
     bool m_dialogOpen = false;
     std::function<void()> m_onUpdated;
+    std::function<void()> m_onStateChanged;
     std::unique_ptr<InstallDialog> m_dialog;
     std::unique_ptr<ConfirmDialog> m_confirmDialog;
 };
@@ -1293,6 +1316,10 @@ private:
             args = {"update-aur", m_item.name};
         else if (m_item.source == "npm")
             args = {"update-npm", m_item.name};
+        else if (m_item.source == "android")
+            args = {"update-android", m_item.name};
+        else if (m_item.source == "windows")
+            args = {"update-windows", m_item.name};
         else
             args = {"system-update"}; // Never partial-upgrade Arch official packages
         m_dialog->run("/usr/local/lib/cutefish-extras/run-install.sh", args, m_button,
@@ -1469,6 +1496,7 @@ void AppCenterPage::buildCurated()
         curated->takeChild(section);
     m_curatedSections.clear();
     m_curatedEntries.clear();
+    m_gatedCategories.clear();
 
     m_loadedCatalogText = readCatalogText();
     const auto categories = parseCategories(m_loadedCatalogText);
@@ -1477,11 +1505,29 @@ void AppCenterPage::buildCurated()
     for (const auto& category : categories) {
         auto* section = curated->addChild<Section>(category.name.get());
         m_curatedSections.push_back(section);
+
+        const bool isGated = !category.requiresKey.empty();
+        GatedCategory gated;
+        if (isGated) {
+            gated.requiresKey = category.requiresKey;
+            std::string noticeText = category.requiresMessage.get();
+            if (noticeText.empty())
+                noticeText = tr("Install the required runtime above before installing apps in this category.");
+            auto* notice = section->addChild<Footnote>(std::string("⚠  ") + noticeText);
+            notice->setLayoutHints({.fillWidth = true});
+            gated.notice = notice;
+        }
+
         auto* card = section->addChild<Card>(Card::Style::List);
         for (const auto& app : category.apps) {
             auto* row = card->addChild<CuratedRow>(
                 m_window, app, false,
-                [updatesTab] { if (updatesTab) updatesTab->check(); });
+                [updatesTab] { if (updatesTab) updatesTab->check(); },
+                [this] { refreshCurated(); });
+            if (isGated) {
+                row->setLocked(true);
+                gated.setLockedCallbacks.push_back([row](bool locked) { row->setLocked(locked); });
+            }
             CuratedEntry entry;
             entry.key = app.key;
             entry.source = app.source;
@@ -1495,6 +1541,9 @@ void AppCenterPage::buildCurated()
             }
             m_curatedEntries.push_back(std::move(entry));
         }
+
+        if (isGated)
+            m_gatedCategories.push_back(std::move(gated));
     }
 }
 
@@ -1560,6 +1609,13 @@ void AppCenterPage::refreshCurated()
         for (const auto& entry : m_curatedEntries) {
             bool isInstalled = installed.count(entry.key) != 0;
             entry.setInstalled(isInstalled);
+        }
+        for (auto& gated : m_gatedCategories) {
+            const bool unlocked = installed.count(gated.requiresKey) != 0;
+            if (gated.notice)
+                gated.notice->setVisible(!unlocked);
+            for (auto& setLocked : gated.setLockedCallbacks)
+                setLocked(!unlocked);
         }
     };
     m_checker->check(checks);
