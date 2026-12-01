@@ -124,6 +124,8 @@ target_link_libraries(${PROJECT_NAME} PRIVATE settings-ui)
 
 install(TARGETS ${PROJECT_NAME} RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})
 install(DIRECTORY src/images/ DESTINATION ${SETTINGS_DATA_DIR}/images)
+install(DIRECTORY src/pages/appcenter/ DESTINATION ${SETTINGS_DATA_DIR}/appcenter
+        FILES_MATCHING PATTERN "*.json")
 
 cutefish_add_translations(cutefish-settings SOURCES src DESKTOP_FILES cutefish-settings.desktop)
 install(FILES

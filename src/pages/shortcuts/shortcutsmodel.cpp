@@ -41,6 +41,10 @@ static const Layout kLayouts[] = {
         {"toggle-app-list", kGeneral, trNoop("Open Apps")},
         {"lock-screen", kGeneral, trNoop("Lock the screen")},
         {"toggle-clipboard-history", kGeneral, trNoop("Show the clipboard history")},
+        {"open-default-browser", kGeneral, trNoop("Open default browser")},
+        {"open-file-manager", kGeneral, trNoop("Open file manager")},
+        {"open-one-password", kGeneral, trNoop("Open 1Password")},
+        {"open-terminal", kGeneral, trNoop("Open terminal")},
 
         {"cycle-forward-mru", kWindows, trNoop("Switch to the next window")},
         {"cycle-backward-mru", kWindows, trNoop("Switch to the previous window")},

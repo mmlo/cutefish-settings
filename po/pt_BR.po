@@ -2877,3 +2877,139 @@ msgstr "Configurações"
 #: src/window/sidebar.cpp
 msgid "No results"
 msgstr "Nenhum resultado"
+
+#: src/pages/appcenter/appcenter.cpp
+msgid "Open default browser"
+msgstr "Abrir navegador padrão"
+
+#: src/pages/appcenter/appcenter.cpp
+msgid "Open file manager"
+msgstr "Abrir gerenciador de arquivos"
+
+#: src/pages/appcenter/appcenter.cpp
+msgid "Open 1Password"
+msgstr "Abrir 1Password"
+
+#: src/pages/appcenter/appcenter.cpp
+msgid "Open terminal"
+msgstr "Abrir terminal"
+
+#: src/pages/appcenter/appcenter.cpp
+msgid "App Center"
+msgstr "Central de Aplicativos"
+
+#: src/pages/appcenter/appcenter.cpp
+msgid "install, uninstall, apps, software, browsers, AI, applications"
+msgstr "instalar, desinstalar, aplicativos, apps, software, navegadores, IA"
+
+#: src/pages/appcenter/appcenter.cpp
+msgid "Update"
+msgstr "Atualizar"
+
+#: src/pages/appcenter/appcenter.cpp
+msgid "Update available"
+msgstr "Atualização disponível"
+
+#: src/pages/appcenter/appcenter.cpp
+msgid "Check now"
+msgstr "Verificar"
+
+#: src/pages/appcenter/appcenter.cpp
+msgid "Update all"
+msgstr "Atualizar tudo"
+
+#: src/pages/appcenter/appcenter.cpp
+msgid "Everything is up to date"
+msgstr "Tudo está atualizado"
+
+#: src/pages/appcenter/appcenter.cpp
+msgid "updates available"
+msgstr "atualizações disponíveis"
+
+#: src/pages/appcenter/appcenter.cpp
+msgid "updates available — open the Updates tab to install"
+msgstr "atualizações disponíveis — abra a aba Atualizações para instalar"
+
+#: src/pages/appcenter/appcenter.cpp
+msgid "System Update"
+msgstr "Atualização do sistema"
+
+#: src/pages/appcenter/appcenter.cpp
+msgid "Installed"
+msgstr "Instalados"
+
+#: src/pages/appcenter/appcenter.cpp
+msgid "Pacman"
+msgstr "Pacman"
+
+#: src/pages/appcenter/appcenter.cpp
+msgid "AUR"
+msgstr "AUR"
+
+#: src/pages/appcenter/appcenter.cpp
+msgid "Install"
+msgstr "Instalar"
+
+#: src/pages/appcenter/appcenter.cpp
+msgid "Uninstall"
+msgstr "Desinstalar"
+
+#: src/pages/appcenter/appcenter.cpp
+msgid "Close"
+msgstr "Fechar"
+
+#: src/pages/appcenter/appcenter.cpp
+msgid "Search packages"
+msgstr "Pesquisar pacotes"
+
+#: src/pages/appcenter/appcenter.cpp
+msgid "Type at least two characters to search."
+msgstr "Digite pelo menos dois caracteres para pesquisar."
+
+#: src/pages/appcenter/appcenter.cpp
+msgid "The query failed."
+msgstr "A consulta falhou."
+
+#: src/pages/appcenter/appcenter.cpp
+msgid "packages"
+msgstr "pacotes"
+
+#: src/pages/appcenter/appcenter.cpp
+msgid "Running…"
+msgstr "Executando…"
+
+#: src/pages/appcenter/appcenter.cpp
+msgid "Working…"
+msgstr "Processando…"
+
+#: src/pages/appcenter/appcenter.cpp
+msgid "Failed to start the command"
+msgstr "Falha ao iniciar o comando"
+
+#: src/pages/appcenter/appcenter.cpp
+msgid "Could not start the command."
+msgstr "Não foi possível iniciar o comando."
+
+#: src/pages/appcenter/appcenter.cpp
+msgid "Finished successfully"
+msgstr "Concluído com sucesso"
+
+#: src/pages/appcenter/appcenter.cpp
+msgid "Failed or cancelled"
+msgstr "Falhou ou foi cancelado"
+
+#: src/pages/appcenter/appcenter.cpp
+msgid "Process exited with errors"
+msgstr "Processo encerrado com erros"
+
+#: src/pages/appcenter/appcenter.cpp
+msgid "Cancelling…"
+msgstr "Cancelando…"
+
+#: src/pages/appcenter/appcenter.cpp
+msgid "Confirm Uninstall"
+msgstr "Confirmar desinstalação"
+
+#: src/pages/appcenter/appcenter.cpp
+msgid "Are you sure you want to uninstall"
+msgstr "Tem certeza de que deseja desinstalar"

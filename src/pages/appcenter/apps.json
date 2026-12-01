@@ -1,0 +1,422 @@
+{
+  "version": 3,
+  "categories": [
+    {
+      "id": "browser",
+      "name": {
+        "en": "Browsers",
+        "pt": "Navegadores"
+      },
+      "apps": [
+        {
+          "key": "browser-chromium",
+          "name": "Chromium",
+          "summary": {
+            "en": "Free Chromium browser",
+            "pt": "Navegador livre do projeto Chromium"
+          },
+          "description": {
+            "en": "Official package from Arch repositories.",
+            "pt": "Pacote oficial dos repositórios do Arch Linux."
+          },
+          "icon": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/chromium.png",
+          "source": "pacman",
+          "package": "chromium"
+        },
+        {
+          "key": "browser-firefox",
+          "name": "Firefox",
+          "summary": {
+            "en": "Mozilla browser",
+            "pt": "Navegador da Mozilla"
+          },
+          "description": {
+            "en": "Official build published by Mozilla.",
+            "pt": "Versão oficial publicada pela Mozilla."
+          },
+          "icon": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/firefox.png",
+          "source": "pacman",
+          "package": "firefox"
+        },
+        {
+          "key": "browser-chrome",
+          "name": "Chrome",
+          "summary": {
+            "en": "Google browser",
+            "pt": "Navegador do Google"
+          },
+          "description": {
+            "en": "Official Google Chrome package for Linux.",
+            "pt": "Pacote oficial do Google Chrome para Linux."
+          },
+          "icon": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/google-chrome.png",
+          "source": "aur",
+          "package": "google-chrome"
+        },
+        {
+          "key": "browser-brave",
+          "name": "Brave",
+          "summary": {
+            "en": "Privacy-focused browser",
+            "pt": "Navegador com privacidade reforçada"
+          },
+          "description": {
+            "en": "Official release from Brave Software.",
+            "pt": "Release oficial da Brave Software."
+          },
+          "icon": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/brave.png",
+          "source": "aur",
+          "package": "brave-bin"
+        },
+        {
+          "key": "browser-opera",
+          "name": "Opera",
+          "summary": {
+            "en": "Opera browser",
+            "pt": "Navegador da Opera"
+          },
+          "description": {
+            "en": "Official package from Opera Software.",
+            "pt": "Pacote oficial da Opera Software."
+          },
+          "icon": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/opera.png",
+          "source": "aur",
+          "package": "opera"
+        },
+        {
+          "key": "browser-edge",
+          "name": "Microsoft Edge",
+          "summary": {
+            "en": "Microsoft browser",
+            "pt": "Navegador da Microsoft"
+          },
+          "description": {
+            "en": "Official Microsoft release.",
+            "pt": "Release oficial da Microsoft."
+          },
+          "icon": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/microsoft-edge.png",
+          "source": "aur",
+          "package": "microsoft-edge-stable-bin"
+        },
+        {
+          "key": "browser-vivaldi",
+          "name": "Vivaldi",
+          "summary": {
+            "en": "Feature-rich browser",
+            "pt": "Navegador rico em recursos"
+          },
+          "description": {
+            "en": "Chromium-based browser with built-in tools.",
+            "pt": "Navegador baseado em Chromium com ferramentas integradas."
+          },
+          "icon": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/vivaldi.png",
+          "source": "aur",
+          "package": "vivaldi"
+        }
+      ]
+    },
+    {
+      "id": "ai",
+      "name": {
+        "en": "AI",
+        "pt": "IA"
+      },
+      "apps": [
+        {
+          "key": "ai-chatgpt",
+          "name": "ChatGPT",
+          "summary": {
+            "en": "OpenAI desktop app",
+            "pt": "App desktop da OpenAI"
+          },
+          "description": {
+            "en": "Official OpenAI package.",
+            "pt": "Pacote oficial da OpenAI."
+          },
+          "icon": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/chatgpt.png",
+          "source": "aur",
+          "package": "chatgpt-desktop"
+        },
+        {
+          "key": "ai-claude-desktop",
+          "name": "Claude Desktop",
+          "summary": {
+            "en": "Anthropic desktop app",
+            "pt": "App desktop da Anthropic"
+          },
+          "description": {
+            "en": "Official Anthropic package.",
+            "pt": "Pacote oficial da Anthropic."
+          },
+          "icon": "https://cdn.jsdelivr.net/gh/selfhst/icons/png/claude.png",
+          "source": "aur",
+          "package": "claude-desktop"
+        },
+        {
+          "key": "ai-claude-cli",
+          "name": "Claude Code CLI",
+          "summary": {
+            "en": "Coding agent for the terminal",
+            "pt": "Agente de código no terminal"
+          },
+          "description": {
+            "en": "Official npm package @anthropic-ai/claude-code.",
+            "pt": "Pacote npm oficial @anthropic-ai/claude-code."
+          },
+          "icon": "https://cdn.jsdelivr.net/gh/selfhst/icons/png/claude.png",
+          "source": "npm",
+          "package": "@anthropic-ai/claude-code"
+        },
+        {
+          "key": "ai-grok",
+          "name": "Grok",
+          "summary": {
+            "en": "xAI CLI",
+            "pt": "CLI da xAI"
+          },
+          "description": {
+            "en": "Official CLI from xAI.",
+            "pt": "CLI oficial da xAI."
+          },
+          "icon": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/grok.png",
+          "source": "script",
+          "package": "grok"
+        },
+        {
+          "key": "ai-opencode",
+          "name": "OpenCode",
+          "summary": {
+            "en": "Terminal coding agent",
+            "pt": "Agente de código terminal"
+          },
+          "description": {
+            "en": "Official npm package opencode-ai.",
+            "pt": "Pacote npm oficial opencode-ai."
+          },
+          "icon": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/opencode.png",
+          "source": "npm",
+          "package": "opencode-ai"
+        },
+        {
+          "key": "ai-codex-cli",
+          "name": "Codex CLI",
+          "summary": {
+            "en": "OpenAI coding agent",
+            "pt": "Agente de código da OpenAI"
+          },
+          "description": {
+            "en": "Official npm package @openai/codex.",
+            "pt": "Pacote npm oficial @openai/codex."
+          },
+          "icon": "https://cdn.jsdelivr.net/npm/@lobehub/icons-static-png@latest/light/codex-color.png",
+          "source": "npm",
+          "package": "@openai/codex"
+        },
+        {
+          "key": "ai-codex-gui",
+          "name": "Codex Desktop",
+          "summary": {
+            "en": "Official OpenAI desktop app with Codex",
+            "pt": "App desktop oficial da OpenAI com Codex"
+          },
+          "description": {
+            "en": "Official Linux app installed via OpenAI's install-arch.sh.",
+            "pt": "App Linux oficial instalado via install-arch.sh da OpenAI."
+          },
+          "icon": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/chatgpt.png",
+          "source": "script",
+          "package": "chatgpt-bin"
+        },
+        {
+          "key": "ai-agy",
+          "name": "AGY",
+          "summary": {
+            "en": "Antigravity CLI",
+            "pt": "CLI oficial da Antigravity"
+          },
+          "description": {
+            "en": "Official Antigravity CLI agent.",
+            "pt": "Agente CLI oficial da Antigravity."
+          },
+          "icon": "https://cdn.jsdelivr.net/gh/selfhst/icons/png/google-antigravity.png",
+          "source": "script",
+          "package": "agy"
+        },
+        {
+          "key": "ai-antigravity",
+          "name": "Antigravity",
+          "summary": {
+            "en": "Google agentic platform",
+            "pt": "Plataforma agêntica da Google"
+          },
+          "description": {
+            "en": "Official release on storage.googleapis.com.",
+            "pt": "Release oficial em storage.googleapis.com."
+          },
+          "icon": "https://cdn.jsdelivr.net/gh/selfhst/icons/png/google-antigravity.png",
+          "source": "script",
+          "package": "antigravity"
+        }
+      ]
+    },
+    {
+      "id": "tools",
+      "name": {
+        "en": "Tools",
+        "pt": "Ferramentas"
+      },
+      "apps": [
+        {
+          "key": "tools-1password",
+          "name": "1Password",
+          "summary": {
+            "en": "Password manager",
+            "pt": "Gerenciador de senhas"
+          },
+          "description": {
+            "en": "Official 1Password package.",
+            "pt": "Pacote oficial da 1Password."
+          },
+          "icon": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/1password.png",
+          "source": "aur",
+          "package": "1password"
+        },
+        {
+          "key": "tools-vscode",
+          "name": "VS Code",
+          "summary": {
+            "en": "Code editor by Microsoft",
+            "pt": "Editor de código da Microsoft"
+          },
+          "description": {
+            "en": "Official Visual Studio Code package.",
+            "pt": "Pacote oficial do Visual Studio Code."
+          },
+          "icon": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/vscode.png",
+          "source": "aur",
+          "package": "visual-studio-code-bin"
+        },
+        {
+          "key": "tools-telegram",
+          "name": "Telegram",
+          "summary": {
+            "en": "Messaging app",
+            "pt": "App de mensagens"
+          },
+          "description": {
+            "en": "Official Telegram Desktop client.",
+            "pt": "Cliente desktop oficial do Telegram."
+          },
+          "icon": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/telegram.png",
+          "source": "pacman",
+          "package": "telegram-desktop"
+        },
+        {
+          "key": "tools-discord",
+          "name": "Discord",
+          "summary": {
+            "en": "Voice & text chat",
+            "pt": "Chat de voz e texto"
+          },
+          "description": {
+            "en": "Official Discord client for Linux.",
+            "pt": "Cliente Discord oficial para Linux."
+          },
+          "icon": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/discord.png",
+          "source": "pacman",
+          "package": "discord"
+        },
+        {
+          "key": "tools-spotify",
+          "name": "Spotify",
+          "summary": {
+            "en": "Music streaming",
+            "pt": "Streaming de música"
+          },
+          "description": {
+            "en": "Official Spotify client.",
+            "pt": "Cliente Spotify oficial."
+          },
+          "icon": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/spotify.png",
+          "source": "aur",
+          "package": "spotify"
+        },
+        {
+          "key": "tools-vlc",
+          "name": "VLC",
+          "summary": {
+            "en": "Media player",
+            "pt": "Player de mídia"
+          },
+          "description": {
+            "en": "Free and open source multimedia player.",
+            "pt": "Player multimídia livre e de código aberto."
+          },
+          "icon": "https://raw.githubusercontent.com/videolan/vlc/master/share/icons/256x256/vlc.png",
+          "source": "pacman",
+          "package": "vlc"
+        },
+        {
+          "key": "tools-libreoffice",
+          "name": "LibreOffice",
+          "summary": {
+            "en": "Office suite",
+            "pt": "Suíte de escritório"
+          },
+          "description": {
+            "en": "Free office suite — documents, spreadsheets, presentations.",
+            "pt": "Suíte de escritório livre — documentos, planilhas, apresentações."
+          },
+          "icon": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/libreoffice.png",
+          "source": "pacman",
+          "package": "libreoffice-fresh"
+        },
+        {
+          "key": "tools-gimp",
+          "name": "GIMP",
+          "summary": {
+            "en": "Image editor",
+            "pt": "Editor de imagens"
+          },
+          "description": {
+            "en": "GNU Image Manipulation Program.",
+            "pt": "Programa GNU de Manipulação de Imagem."
+          },
+          "icon": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/gimp.png",
+          "source": "pacman",
+          "package": "gimp"
+        },
+        {
+          "key": "tools-obs",
+          "name": "OBS Studio",
+          "summary": {
+            "en": "Screen recording & streaming",
+            "pt": "Gravação e transmissão de tela"
+          },
+          "description": {
+            "en": "Open Broadcaster Software.",
+            "pt": "Software de Transmissão Aberto."
+          },
+          "icon": "https://raw.githubusercontent.com/obsproject/obs-studio/master/frontend/forms/images/obs.png",
+          "source": "pacman",
+          "package": "obs-studio"
+        },
+        {
+          "key": "tools-steam",
+          "name": "Steam",
+          "summary": {
+            "en": "Gaming platform",
+            "pt": "Plataforma de jogos"
+          },
+          "description": {
+            "en": "Valve's Steam gaming client.",
+            "pt": "Cliente de jogos Steam da Valve."
+          },
+          "icon": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/steam.png",
+          "source": "pacman",
+          "package": "steam"
+        }
+      ]
+    }
+  ]
+}
