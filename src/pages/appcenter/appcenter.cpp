@@ -537,6 +537,11 @@ static bool installedNow(const std::string& key, const std::string& source = {},
     }
     if (source == "windows") {
         const std::string pkg = package.empty() ? key : package;
+        if (pkg.rfind("wine-desktop:", 0) == 0) {
+            const std::string rel = pkg.substr(13);
+            if (rel.empty() || rel.find("..") != std::string::npos) return false;
+            return std::filesystem::exists(homePath() + "/.local/share/applications/wine/Programs/" + rel);
+        }
         return isSafePackageToken(pkg) &&
                std::system(("/usr/local/lib/cutefish-extras/wine-helper.sh is-installed " + pkg + " >/dev/null 2>&1").c_str()) == 0;
     }
@@ -1067,7 +1072,10 @@ public:
         m_aur = aur;
         this->onChanged = std::move(onChanged);
         m_name->setText(package.name);
-        m_detail->setText(package.version + "  ·  " + package.repository);
+        const std::string repoLabel = (package.repository == "android") ? "Android (Waydroid)"
+                                    : (package.repository == "windows") ? "Windows (Wine)"
+                                                                        : package.repository;
+        m_detail->setText(package.version + "  ·  " + repoLabel);
         m_description->setText(package.description);
         m_description->setVisible(!package.description.empty());
         refresh();
@@ -1112,15 +1120,29 @@ private:
         m_button->setEnabled(false);
         m_dialog.reset();
         m_dialog = std::make_unique<InstallDialog>(m_window, m_package.name);
-        m_dialog->onClosed = [this] {
+        const std::string targetId = m_package.id.empty() ? m_package.name : m_package.id;
+        auto checkDone = [this, targetId] {
+            if (m_package.repository == "android")
+                return installedNow(targetId, "android", targetId);
+            if (m_package.repository == "windows")
+                return installedNow(targetId, "windows", targetId);
+            return installedNow(m_package.name);
+        };
+        m_dialog->onClosed = [this, checkDone] {
             m_dialogOpen = false;
-            m_package.installed = installedNow(m_package.name);
+            m_package.installed = checkDone();
             refresh();
             if (onChanged) onChanged();
         };
         std::string program;
         std::vector<std::string> args;
-        if (m_package.installed) {
+        if (m_package.installed && m_package.repository == "android") {
+            program = "/usr/local/lib/cutefish-extras/run-install.sh";
+            args = {"remove-pkg", "android", targetId};
+        } else if (m_package.installed && m_package.repository == "windows") {
+            program = "/usr/local/lib/cutefish-extras/run-install.sh";
+            args = {"remove-pkg", "windows", targetId};
+        } else if (m_package.installed) {
             program = "/usr/bin/sudo";
             args = {"-n", "/usr/local/lib/cutefish-extras/pacman-wrapper.sh", "remove", m_package.name};
         } else if (m_aur) {
@@ -1130,8 +1152,8 @@ private:
             program = "/usr/bin/sudo";
             args = {"-n", "/usr/local/lib/cutefish-extras/pacman-wrapper.sh", "install", m_package.name};
         }
-        m_dialog->run(program, args, m_button, [this](bool) {
-            m_package.installed = installedNow(m_package.name);
+        m_dialog->run(program, args, m_button, [this, checkDone](bool) {
+            m_package.installed = checkDone();
             refresh();
             if (onChanged) onChanged();
         });
@@ -1169,6 +1191,18 @@ public:
         m_debounce->setSingleShot(true);
         m_debounce->onTimeout = [this] { query(); };
 
+        if (m_installedOnly) {
+            m_filterBar = addChild<SegmentedControl>(std::vector<std::string>{tr("All"), tr("Packages")});
+            m_filterBar->setLayoutHints({.fillWidth = true});
+            m_filterBar->setVisible(false);
+            m_filterBar->onCurrentChanged = [this](int index) {
+                if (index >= 0 && static_cast<size_t>(index) < m_filterKeys.size()) {
+                    m_activeFilter = m_filterKeys[index];
+                    present(applyFilters(m_cache, m_search->text()));
+                }
+            };
+        }
+
         m_list = addChild<ListView>();
         m_list->setLayoutHints({.fillWidth = true, .fillHeight = true, .preferredHeight = 520});
         m_list->setRowHeight(metrics::twoLineRowHeight);
@@ -1177,7 +1211,12 @@ public:
         m_list->bindItem = [this](View* item, size_t row) {
             if (row < m_packages.size()) {
                 static_cast<PackageRow*>(item)->setPackage(m_packages[row], m_aur, [this] {
-                    m_list->reload();
+                    if (m_installedOnly) {
+                        m_cacheLoaded = false;
+                        query();
+                    } else {
+                        m_list->reload();
+                    }
                 });
             }
         };
@@ -1188,12 +1227,66 @@ public:
 
     void activate()
     {
-        if (m_installedOnly)
+        if (m_installedOnly) {
+            refreshFilterBar();
             m_cacheLoaded = false;
+        }
         query();
     }
 
 private:
+    void refreshFilterBar()
+    {
+        if (!m_filterBar) return;
+        const bool hasAndroid = installedNow("compat-waydroid");
+        const bool hasWindows = installedNow("compat-wine");
+        if (!hasAndroid && !hasWindows) {
+            m_filterBar->setVisible(false);
+            m_activeFilter = "all";
+            m_filterKeys = {"all"};
+            return;
+        }
+        std::vector<std::string> labels = {tr("All")};
+        m_filterKeys = {"all"};
+        if (hasAndroid) {
+            labels.push_back("Android");
+            m_filterKeys.push_back("android");
+        }
+        if (hasWindows) {
+            labels.push_back("Windows");
+            m_filterKeys.push_back("windows");
+        }
+        labels.push_back(tr("Packages"));
+        m_filterKeys.push_back("installed");
+
+        int keepIdx = 0;
+        for (size_t i = 0; i < m_filterKeys.size(); ++i) {
+            if (m_filterKeys[i] == m_activeFilter) {
+                keepIdx = static_cast<int>(i);
+                break;
+            }
+        }
+        m_activeFilter = m_filterKeys[keepIdx];
+        m_filterBar->setItems(std::move(labels));
+        m_filterBar->setCurrentIndex(keepIdx, false);
+        m_filterBar->setVisible(true);
+    }
+
+    std::vector<appcenter::Package> applyFilters(const std::vector<appcenter::Package>& source,
+                                                 const std::string& text) const
+    {
+        std::vector<appcenter::Package> base;
+        if (m_activeFilter == "all") {
+            base = source;
+        } else {
+            for (const auto& pkg : source) {
+                if (pkg.repository == m_activeFilter)
+                    base.push_back(pkg);
+            }
+        }
+        return appcenter::filter(base, text);
+    }
+
     void clearResults()
     {
         m_packages.clear();
@@ -1210,7 +1303,7 @@ private:
             return;
         }
         if (m_installedOnly && m_cacheLoaded) {
-            present(filter(m_cache, text));
+            present(applyFilters(m_cache, text));
             return;
         }
         if (m_runner && m_runner->isRunning())
@@ -1225,7 +1318,7 @@ private:
             } else if (m_installedOnly) {
                 m_cache = appcenter::parseInstalled(output);
                 m_cacheLoaded = true;
-                present(filter(m_cache, m_search->text()));
+                present(applyFilters(m_cache, m_search->text()));
             } else {
                 present(appcenter::parseSearch(output, m_aur));
             }
@@ -1233,7 +1326,7 @@ private:
                 m_debounce->start(std::chrono::milliseconds(0));
         };
         if (m_installedOnly) {
-            m_runner->run("/usr/bin/pacman", {"-Q"});
+            m_runner->run("/usr/local/lib/cutefish-extras/run-install.sh", {"list-installed"});
         } else if (m_aur) {
             m_runner->run("/usr/bin/env", {"LC_ALL=C", "/usr/bin/yay", "-Ss", text});
         } else {
@@ -1256,9 +1349,12 @@ private:
     bool m_loaded = false;
     bool m_cacheLoaded = false;
     std::string m_activeQuery;
+    std::string m_activeFilter = "all";
+    std::vector<std::string> m_filterKeys = {"all"};
     std::vector<appcenter::Package> m_cache;
     std::vector<appcenter::Package> m_packages;
     SearchField* m_search = nullptr;
+    SegmentedControl* m_filterBar = nullptr;
     ListView* m_list = nullptr;
     Label* m_status = nullptr;
     std::unique_ptr<CommandRunner> m_runner;

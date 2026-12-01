@@ -3021,3 +3021,9 @@ msgstr "Instale o componente necessário acima antes de instalar apps desta cate
 #: src/pages/appcenter/appcenter.cpp
 msgid "Locked"
 msgstr "Bloqueado"
+
+msgid "All"
+msgstr "Todos"
+
+msgid "Packages"
+msgstr "Pacotes"

@@ -14,6 +14,7 @@ struct Package {
     std::string repository;
     std::string description;
     bool installed = false;
+    std::string id; // Real identifier for uninstall (e.g. Android pkgId or Windows appId; defaults to name)
 };
 
 struct UpdateItem {

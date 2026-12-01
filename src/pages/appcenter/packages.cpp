@@ -41,11 +41,52 @@ std::vector<Package> parseInstalled(const std::string& output)
 {
     std::vector<Package> result;
     for (const std::string& line : lines(output)) {
+        if (line.empty()) continue;
+        // New unified format from run-install.sh list-installed:
+        //   source\tid\tversion\tdisplay_name
+        const size_t t1 = line.find('\t');
+        if (t1 != std::string::npos) {
+            const size_t t2 = line.find('\t', t1 + 1);
+            const size_t t3 = (t2 != std::string::npos) ? line.find('\t', t2 + 1) : std::string::npos;
+            if (t2 != std::string::npos) {
+                const std::string src = trim(line.substr(0, t1));
+                const std::string id = trim(line.substr(t1 + 1, t2 - t1 - 1));
+                const std::string ver = (t3 != std::string::npos)
+                    ? trim(line.substr(t2 + 1, t3 - t2 - 1))
+                    : trim(line.substr(t2 + 1));
+                const std::string display = (t3 != std::string::npos) ? trim(line.substr(t3 + 1)) : id;
+                if (!id.empty()) {
+                    Package pkg;
+                    pkg.name = display.empty() ? id : display;
+                    pkg.version = ver;
+                    pkg.repository = (src == "android") ? "android"
+                                   : (src == "windows") ? "windows"
+                                                        : "installed";
+                    pkg.description = (src == "android") ? id
+                                    : (src == "windows") ? "Windows (Wine)"
+                                                         : std::string();
+                    pkg.installed = true;
+                    pkg.id = id;
+                    result.push_back(std::move(pkg));
+                }
+                continue;
+            }
+        }
+        // Fallback: plain `pacman -Q` ("name version")
         const size_t space = line.find(' ');
         if (space == std::string::npos || space == 0) continue;
-        result.push_back({line.substr(0, space), line.substr(space + 1), "installed", {}, true});
+        const std::string name = line.substr(0, space);
+        result.push_back({name, line.substr(space + 1), "installed", {}, true, name});
     }
-    std::sort(result.begin(), result.end(), [](const Package& a, const Package& b) {
+    auto rank = [](const std::string& repo) -> int {
+        if (repo == "android") return 0;
+        if (repo == "windows") return 1;
+        return 2;
+    };
+    std::sort(result.begin(), result.end(), [&](const Package& a, const Package& b) {
+        const int ra = rank(a.repository);
+        const int rb = rank(b.repository);
+        if (ra != rb) return ra < rb;
         return a.name < b.name;
     });
     return result;
