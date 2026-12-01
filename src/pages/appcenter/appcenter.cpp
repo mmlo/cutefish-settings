@@ -469,6 +469,7 @@ static const AppDetect kAppDetect[] = {
     {"browser-vivaldi",   DetectKind::Pacman,   "vivaldi",                   nullptr},
     {"tools-1password",   DetectKind::Pacman,   "1password",                 nullptr},
     {"tools-vscode",      DetectKind::Pacman,   "visual-studio-code-bin",    nullptr},
+    {"tools-docker",      DetectKind::Pacman,   "docker",                    nullptr},
     {"tools-telegram",    DetectKind::Pacman,   "telegram-desktop",          nullptr},
     {"tools-discord",     DetectKind::Pacman,   "discord",                   nullptr},
     {"tools-spotify",     DetectKind::Pacman,   "spotify",                   nullptr},
@@ -486,6 +487,7 @@ static const AppDetect kAppDetect[] = {
     {"ai-grok",           DetectKind::FilePath, ".grok/bin/grok",            ".local/bin/grok"},
     {"ai-agy",            DetectKind::FilePath, ".local/bin/agy",            nullptr},
     {"ai-antigravity",    DetectKind::FilePath, "/usr/bin/antigravity",      nullptr},
+    {"ai-antigravity-ide",DetectKind::FilePath, "/usr/bin/antigravity-ide",  nullptr},
 };
 
 static const AppDetect* findDetect(const std::string& key)

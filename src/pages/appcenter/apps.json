@@ -256,6 +256,21 @@
           "icon": "https://cdn.jsdelivr.net/gh/selfhst/icons/png/google-antigravity.png",
           "source": "script",
           "package": "antigravity"
+        },
+        {
+          "key": "ai-antigravity-ide",
+          "name": "Antigravity IDE",
+          "summary": {
+            "en": "Google Antigravity agentic IDE",
+            "pt": "IDE agêntica da Google Antigravity"
+          },
+          "description": {
+            "en": "Official Antigravity IDE Linux build.",
+            "pt": "Versão oficial Linux da Antigravity IDE."
+          },
+          "icon": "https://cdn.jsdelivr.net/gh/selfhst/icons/png/google-antigravity.png",
+          "source": "script",
+          "package": "antigravity-ide"
         }
       ]
     },
@@ -295,6 +310,21 @@
           "icon": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/vscode.png",
           "source": "aur",
           "package": "visual-studio-code-bin"
+        },
+        {
+          "key": "tools-docker",
+          "name": "Docker & Compose",
+          "summary": {
+            "en": "Containers & Docker Compose",
+            "pt": "Contêineres e Docker Compose"
+          },
+          "description": {
+            "en": "Official Docker Engine + Docker Compose plugin with service enabled.",
+            "pt": "Docker Engine + Docker Compose oficiais com serviço habilitado."
+          },
+          "icon": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/docker.png",
+          "source": "pacman",
+          "package": "docker"
         },
         {
           "key": "tools-telegram",
