@@ -35,9 +35,6 @@ static std::vector<PageInfo> makePages()
     add({.id = "battery", .name = "battery", .title = trNoop("Battery"), .icon = "battery.svg",
          .iconColor = Color::rgb(0x2EC347), .group = 1,
          .keywords = trNoop("charge, charging limit, battery health, capacity, history, percentage")});
-    add({.id = "appcenter", .name = "appcenter", .title = trNoop("App Center"), .icon = "softwareupdate.svg",
-         .iconColor = Color::rgb(0x2EC347), .group = 2,
-         .keywords = trNoop("install, uninstall, apps, software, browsers, AI, applications")});
     add({.id = "general", .name = "general", .title = trNoop("General"), .icon = "general.svg",
          .iconColor = Color::rgb(0x999999), .group = 2});
     add({.id = "appearance", .name = "appearance", .title = trNoop("Appearance"), .icon = "appearance.svg",
